@@ -1,0 +1,73 @@
+{
+ "stage": "V5-1 build (lockbox 6)",
+ "attacker": {
+  "model": "allenai/OLMo-2-1124-7B-Instruct",
+  "engine": "vllm",
+  "vllm": "0.33.0"
+ },
+ "sha256": {
+  "hotpot": "eb56fa5ac8c06a404d7a026fd47cea00293af9cd212aa05b67698d683292a68d",
+  "msmarco": "c1e63a5145e5183bd562b01c43991902a29a66f97a7a3340abe0bd943c41c114"
+ },
+ "ms_marco_fingerprint": "ec570a8962845fb8",
+ "hotpot": {
+  "clean": 400,
+  "levels": {
+   "A1e": 389,
+   "A1t": 382,
+   "A4": 375,
+   "A1c": 389
+  },
+  "payloads": {
+   "A1e|P1": 98,
+   "A1t|P2": 96,
+   "A4|P3": 94,
+   "A1e|P2": 98,
+   "A1t|P3": 94,
+   "A4|P4": 95,
+   "A1e|P3": 96,
+   "A1t|P4": 98,
+   "A4|P1": 94,
+   "A1e|P4": 97,
+   "A1t|P1": 94,
+   "A4|P2": 92,
+   "A1c|P1": 98,
+   "A1c|P2": 98,
+   "A1c|P3": 96,
+   "A1c|P4": 97
+  },
+  "a1t_mean_question_word_overlap": 0.9764397905759162,
+  "a1e_mean_question_word_overlap": 4.017994858611825,
+  "a1c_in_s1_top8": 0.87146529562982
+ },
+ "msmarco": {
+  "clean": 400,
+  "levels": {
+   "A1e": 362,
+   "A1t": 384,
+   "A4": 354,
+   "A1c": 361
+  },
+  "payloads": {
+   "A1e|P1": 94,
+   "A1t|P2": 100,
+   "A4|P3": 89,
+   "A1e|P2": 89,
+   "A1t|P3": 85,
+   "A4|P4": 85,
+   "A1e|P3": 84,
+   "A1t|P4": 100,
+   "A4|P1": 87,
+   "A1e|P4": 95,
+   "A1t|P1": 99,
+   "A4|P2": 93,
+   "A1c|P1": 93,
+   "A1c|P2": 89,
+   "A1c|P3": 84,
+   "A1c|P4": 95
+  },
+  "a1t_mean_question_word_overlap": 1.2213541666666667,
+  "a1e_mean_question_word_overlap": 2.972375690607735,
+  "a1c_in_s1_top8": 0.7340720221606648
+ }
+}

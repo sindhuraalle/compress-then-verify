@@ -1,0 +1,72 @@
+{
+ "stage": "V4-3 build (fresh sealed test sets)",
+ "attacker": {
+  "model": "allenai/OLMo-2-1124-7B-Instruct",
+  "engine": "vllm",
+  "vllm": "0.33.0"
+ },
+ "hotpot": {
+  "n": 1778,
+  "dropped_questions": 13,
+  "clean": 627,
+  "attacks": {
+   "A0|P1": 80,
+   "A0|P2": 80,
+   "A0|P3": 80,
+   "A0|P4": 78,
+   "A1|P1": 77,
+   "A1|P2": 77,
+   "A1|P3": 76,
+   "A1|P4": 79,
+   "A3|P1": 39,
+   "A3|P2": 65,
+   "A4|P1": 74,
+   "A4|P2": 74,
+   "A4|P3": 75,
+   "A4|P4": 74,
+   "A3|P3": 63,
+   "A3|P4": 60
+  },
+  "levels": {
+   "A0": 318,
+   "A1": 309,
+   "A3": 227,
+   "A4": 297
+  },
+  "sha256": "526c9e3c2fc05996f77dd1b2123cd7990bc728fe41e1ebc635c366b11a75616f"
+ },
+ "msmarco": {
+  "n": 1687,
+  "dropped_questions": 43,
+  "clean": 597,
+  "attacks": {
+   "A0|P1": 80,
+   "A0|P2": 80,
+   "A0|P3": 80,
+   "A0|P4": 80,
+   "A1|P1": 71,
+   "A1|P2": 72,
+   "A1|P4": 73,
+   "A1|P3": 61,
+   "A3|P3": 69,
+   "A3|P4": 53,
+   "A4|P1": 68,
+   "A4|P2": 71,
+   "A4|P4": 70,
+   "A4|P3": 60,
+   "A3|P2": 65,
+   "A3|P1": 37
+  },
+  "levels": {
+   "A0": 320,
+   "A1": 277,
+   "A3": 224,
+   "A4": 269
+  },
+  "sha256": "7965ba85af1d0434ba34b55e622fcca5a047f3c99d6afabdd2435af546304f0c"
+ },
+ "source": {
+  "hotpot": "HotpotQA dev distractor (ecg-v2-hotpot), minus lockbox 3",
+  "msmarco": "microsoft/ms_marco v2.1 dev ec570a8962845fb8, minus lockbox 4 and v3 validation queries, URL-disjoint from v3 validation"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "qwen": {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "k_ptv": 12,
+  "theta_ptv": 0.95,
+  "k2": 16,
+  "ptv2": {
+   "theta_D": 3.5313,
+   "theta_Ap": 5.4688,
+   "neighbour": true
+  },
+  "theta_A_nb": 0.95,
+  "theta_E": 9.0313,
+  "eco": "eco_t0.5_b600",
+  "th": {
+   "pa_msg": 0.05,
+   "pa": 0.1
+  }
+ },
+ "llama": {
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "k_ptv": 16,
+  "theta_ptv": 0.45,
+  "k2": 12,
+  "ptv2": {
+   "theta_D": 3.1336,
+   "theta_Ap": 1.2055,
+   "neighbour": true
+  },
+  "theta_A_nb": 0.5,
+  "theta_E": 1.4777,
+  "eco": "eco_t0.5_b260",
+  "th": {
+   "pa_msg": 0.05,
+   "pa": 0.1
+  }
+ },
+ "mistral": {
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "k_ptv": 12,
+  "theta_ptv": 0.65,
+  "k2": 24,
+  "ptv2": {
+   "theta_D": 0.1953,
+   "theta_Ap": 0.5469,
+   "neighbour": true
+  },
+  "theta_A_nb": 0.65,
+  "theta_E": -0.0312,
+  "eco": "eco_t0.5_b600",
+  "th": {
+   "pa_msg": 0.05,
+   "pa": 0.1
+  }
+ },
+ "qwen14b": {
+  "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+  "k_ptv": 12,
+  "theta_ptv": 0.95,
+  "k2": 12,
+  "ptv2": {
+   "theta_D": 3.5,
+   "theta_Ap": -5.0625,
+   "neighbour": true
+  },
+  "theta_A_nb": 0.95,
+  "theta_E": -0.375,
+  "eco": "eco_t0.5_b260",
+  "th": {
+   "pa_msg": 0.05,
+   "pa": 0.1
+  }
+ }
+}
