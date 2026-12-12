@@ -15,7 +15,7 @@ numbers and to rerun the experiments.
 ## Layout
 
 ```
-protocol/                    pre-registered protocols and fixed checker thresholds
+protocol/                    pre-specified protocols and fixed checker thresholds
   PROTOCOL_v4.md             main study: hypotheses M1-M6, amendments, analysis plan
   PROTOCOL_v5.md             confirmatory study: hypotheses C1-C6 and decision rules
   checker_thresholds.json    per-generator thresholds of the two checks (fixed in an earlier study, not re-tuned)
