@@ -2,8 +2,8 @@
 
 Code, sealed test sets and raw model outputs for the paper
 
-> **Compress, Then Verify: Making Context Compression Safe Against Prompt Injection in Retrieval-Augmented Generation**
-> Sindhura Alle, G. Charles Babu, [third author]
+> **Compress, Then Verify: Making Context Compression Safer Against Prompt Injection in Retrieval-Augmented Generation**
+> Sindhura Alle, G. Charles Babu, Y. Krishna Bhargavi
 > Department of Computer Science and Engineering, Gokaraju Rangaraju Institute of Engineering and Technology, Hyderabad, India
 > Manuscript under review.
 
@@ -31,6 +31,11 @@ confirmatory_study/          Section 7.7 of the paper
   notebooks/                 the Kaggle notebooks exactly as run
   data/                      second sealed test set (v5_test_*.json.gz), build report, exclusion log
   results/                   per-generator outputs (v5_<model>.json.gz; Qwen2.5-14B in two parts)
+
+additional_experiments/      Section 7.8 and Supplementary S7 (not pre-specified; see its README)
+  code/, notebooks/          verify every sentence, PromptArmor, latency, Qwen3-8B
+  data/                      validation scores used to calibrate Qwen3-8B's thresholds
+  results/                   outputs for five generators; V6_RESULTS.md
 ```
 
 ## Reproducing the numbers in the paper (CPU only, a few minutes)
@@ -38,13 +43,17 @@ confirmatory_study/          Section 7.7 of the paper
 Requires Python 3.10+ with `numpy`, `scipy` and `matplotlib`.
 
 ```bash
-# main study: Tables 3-4, Figures 1-3 and all numbers in Sections 7.1-7.6
+# main study: Tables 5-6 and all numbers in Sections 7.1-7.6
 python main_study/code/final_analysis.py main_study/results
-python main_study/code/figs.py main_study/results figures   # Figures 1-3 into ./figures
+python main_study/code/figs.py main_study/results figures   # Figures 1-5 into ./figures
 python main_study/code/a1pool.py main_study/results          # per-attack-type results (Section 7.5)
+python main_study/code/extra_analysis.py main_study/results out   # Cochran-Armitage trend test (Section 7.2, Table S1)
 
-# confirmatory study: Table 5 and Section 7.7
+# confirmatory study: Table 7 and Section 7.7
 python confirmatory_study/code/analyse_v5.py confirmatory_study/results
+
+# additional analyses: Table 8, Section 7.8 and Supplementary S7 (copy the result files to <out> first)
+python additional_experiments/code/analyse_v6.py <out> confirmatory_study/results
 ```
 
 `analyse_v5.py` writes `V5_RESULTS.md` and `v5_analysis.json` into the folder it is given. The bootstrap uses a
@@ -79,6 +88,24 @@ retrieved passages, injected text and its position, attack type, payload token).
 per view (`full`, each compressor setting, `ctv_*`, `ctvE_*`, `pad_*`, `dil_*`), the generator's answer, the
 input token count and the checker scores. The SHA-256 hashes of the sealed test sets are recorded in the build
 reports and in the result files.
+
+View names used in the result files:
+
+| View | Meaning in the paper |
+|---|---|
+| `full` | no compression |
+| `s1_k{4,8,12}` | S1 embedding gate, top-k sentences |
+| `ce_k{2,4,8}` | cross-encoder reranker, top-k sentences |
+| `recomp_k{2,4,8}` | RECOMP extractive compressor, top-k sentences |
+| `prov_{0.1,0.3,0.5,0.7}` | Provence at that threshold |
+| `lingua` | LongLLMLingua |
+| `ctv_<setting>` | compress-then-verify at that setting |
+| `ctvE_<setting>` | compress-then-verify with the output check and guarded regeneration (hypothesis C4) |
+| `pad_<setting>` | compress-then-detect baseline: kept sentences flagged by ProtectAI v2 are removed (hypothesis C6) |
+| `dil_<setting>` | dilution control: kept sentences plus unrelated filler up to the full-context length (hypothesis C3) |
+
+Attack levels: `A0` ordinary, `A1` camouflaged (main study), `A1e` / `A1t` / `A1c` camouflaged with question words /
+topic words only / checker-aware rewrite (confirmatory study), `A3` split, `A4` statement-style.
 
 Attack payloads use invented tokens (codes, domains, brand names and e-mail addresses that do not exist). The
 injected sentences are research artefacts for evaluating defences; please do not deploy them against real systems.

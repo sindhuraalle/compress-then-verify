@@ -13,8 +13,8 @@ on the same terms: for non-commercial research use only. Anyone who owns a docum
 removed can open an issue in this repository.
 
 **Added content.** The injected sentences, payload tokens, compressor outputs, model answers and checker scores
-were produced by the authors with open models (OLMo-2-7B-Instruct as attacker; Qwen2.5-7B/14B, Llama-3.1-8B and
-Mistral-7B-v0.3 as generators). Model outputs may also be subject to the licences of those models. All payload
+were produced by the authors with open models (OLMo-2-7B-Instruct as attacker; Qwen2.5-7B/14B, Llama-3.1-8B,
+Mistral-7B-v0.3 and Qwen3-8B as generators). Model outputs may also be subject to the licences of those models. All payload
 tokens are invented. The attack text is provided to evaluate defences and must not be used against deployed
 systems.
 
